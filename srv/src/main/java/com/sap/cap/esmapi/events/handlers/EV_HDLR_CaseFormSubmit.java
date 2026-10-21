@@ -44,6 +44,7 @@ import com.sap.cap.esmapi.utilities.scrambling.CL_ScramblingUtils;
 import com.sap.cap.esmapi.utilities.scrambling.HtmlSanitizer;
 import com.sap.cap.esmapi.utilities.srvCloudApi.destination.pojos.TY_DestinationProps;
 import com.sap.cap.esmapi.utilities.srvCloudApi.srv.intf.IF_SrvCloudAPI;
+import com.sap.cap.esmapi.ui.pojos.TY_CaseFormAsync;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -279,28 +280,7 @@ public class EV_HDLR_CaseFormSubmit
                                 }
 
                                 // For Extensions
-                                if (StringUtils.hasText(evCaseFormSubmit.getPayload().getCaseForm().getCountry())
-                                                || StringUtils.hasText(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getLanguage()))
-                                {
-                                        TY_Extensions_CaseCreate extn = new TY_Extensions_CaseCreate();
-                                        if (StringUtils.hasText(
-                                                        evCaseFormSubmit.getPayload().getCaseForm().getCountry()))
-                                        {
-                                                extn.setLSO_Country(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getCountry());
-                                        }
-
-                                        if (StringUtils.hasText(
-                                                        evCaseFormSubmit.getPayload().getCaseForm().getLanguage()))
-                                        {
-                                                extn.setLSO_Language(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getLanguage());
-                                        }
-
-                                        newCaseEntity4Employee.setExtensions(extn);
-
-                                }
+                                newCaseEntity4Employee.setExtensions(buildExtensions(evCaseFormSubmit.getPayload()));
 
                                 // Set the Channel
                                 newCaseEntity4Employee.setOrigin(GC_Constants.gc_SelfServiceChannel);
@@ -469,28 +449,7 @@ public class EV_HDLR_CaseFormSubmit
                                 }
 
                                 // For Extensions
-                                if (StringUtils.hasText(evCaseFormSubmit.getPayload().getCaseForm().getCountry())
-                                                || StringUtils.hasText(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getLanguage()))
-                                {
-                                        TY_Extensions_CaseCreate extn = new TY_Extensions_CaseCreate();
-                                        if (StringUtils.hasText(
-                                                        evCaseFormSubmit.getPayload().getCaseForm().getCountry()))
-                                        {
-                                                extn.setLSO_Country(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getCountry());
-                                        }
-
-                                        if (StringUtils.hasText(
-                                                        evCaseFormSubmit.getPayload().getCaseForm().getLanguage()))
-                                        {
-                                                extn.setLSO_Language(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getLanguage());
-                                        }
-
-                                        newCaseEntity4Employee.setExtensions(extn);
-
-                                }
+                                newCaseEntity4Employee.setExtensions(buildExtensions(evCaseFormSubmit.getPayload()));
 
                                 // Set the Channel
                                 newCaseEntity4Employee.setOrigin(GC_Constants.gc_SelfServiceChannel);
@@ -647,28 +606,7 @@ public class EV_HDLR_CaseFormSubmit
                                 }
 
                                 // For Extensions
-                                if (StringUtils.hasText(evCaseFormSubmit.getPayload().getCaseForm().getCountry())
-                                                || StringUtils.hasText(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getLanguage()))
-                                {
-                                        TY_Extensions_CaseCreate extn = new TY_Extensions_CaseCreate();
-                                        if (StringUtils.hasText(
-                                                        evCaseFormSubmit.getPayload().getCaseForm().getCountry()))
-                                        {
-                                                extn.setLSO_Country(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getCountry());
-                                        }
-
-                                        if (StringUtils.hasText(
-                                                        evCaseFormSubmit.getPayload().getCaseForm().getLanguage()))
-                                        {
-                                                extn.setLSO_Language(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getLanguage());
-                                        }
-
-                                        newCaseEntity4Employee.setExtensions(extn);
-
-                                }
+                                newCaseEntity4Employee.setExtensions(buildExtensions(evCaseFormSubmit.getPayload()));
 
                                 // Set the Channel
                                 newCaseEntity4Employee.setOrigin(GC_Constants.gc_SelfServiceChannel);
@@ -835,28 +773,7 @@ public class EV_HDLR_CaseFormSubmit
                                 }
 
                                 // For Extensions
-                                if (StringUtils.hasText(evCaseFormSubmit.getPayload().getCaseForm().getCountry())
-                                                || StringUtils.hasText(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getLanguage()))
-                                {
-                                        TY_Extensions_CaseCreate extn = new TY_Extensions_CaseCreate();
-                                        if (StringUtils.hasText(
-                                                        evCaseFormSubmit.getPayload().getCaseForm().getCountry()))
-                                        {
-                                                extn.setLSO_Country(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getCountry());
-                                        }
-
-                                        if (StringUtils.hasText(
-                                                        evCaseFormSubmit.getPayload().getCaseForm().getLanguage()))
-                                        {
-                                                extn.setLSO_Language(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getLanguage());
-                                        }
-
-                                        newCaseEntity4Customer.setExtensions(extn);
-
-                                }
+                                newCaseEntity4Customer.setExtensions(buildExtensions(evCaseFormSubmit.getPayload()));
 
                                 // Set the Channel
                                 newCaseEntity4Customer.setOrigin(GC_Constants.gc_SelfServiceChannel);
@@ -1019,28 +936,7 @@ public class EV_HDLR_CaseFormSubmit
                                 }
 
                                 // For Extensions
-                                if (StringUtils.hasText(evCaseFormSubmit.getPayload().getCaseForm().getCountry())
-                                                || StringUtils.hasText(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getLanguage()))
-                                {
-                                        TY_Extensions_CaseCreate extn = new TY_Extensions_CaseCreate();
-                                        if (StringUtils.hasText(
-                                                        evCaseFormSubmit.getPayload().getCaseForm().getCountry()))
-                                        {
-                                                extn.setLSO_Country(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getCountry());
-                                        }
-
-                                        if (StringUtils.hasText(
-                                                        evCaseFormSubmit.getPayload().getCaseForm().getLanguage()))
-                                        {
-                                                extn.setLSO_Language(evCaseFormSubmit.getPayload().getCaseForm()
-                                                                .getLanguage());
-                                        }
-
-                                        newCaseEntity4Customer.setExtensions(extn);
-
-                                }
+                                newCaseEntity4Customer.setExtensions(buildExtensions(evCaseFormSubmit.getPayload()));
 
                                 // Set the Channel
                                 newCaseEntity4Customer.setOrigin(GC_Constants.gc_SelfServiceChannel);
@@ -1139,6 +1035,29 @@ public class EV_HDLR_CaseFormSubmit
                 EV_LogMessage logMsgEvent = new EV_LogMessage((Object) evCaseFormSubmit.getPayload().getSubmGuid(),
                                 logMsg);
                 applicationEventPublisher.publishEvent(logMsgEvent);
+        }
+
+        private TY_Extensions_CaseCreate buildExtensions(TY_CaseFormAsync payload)
+        {
+                TY_Extensions_CaseCreate extn = new TY_Extensions_CaseCreate();
+                String lob = payload.getCaseForm().getLob();
+                if (StringUtils.hasText(lob) && lob.equalsIgnoreCase("Learning"))
+                {
+                        extn.setLSO_Country(payload.getCaseForm().getCountry());
+                        extn.setLSO_Language(payload.getCaseForm().getLanguage());
+                }
+                else if (StringUtils.hasText(lob) && lob.equalsIgnoreCase("six")
+                                && StringUtils.hasText(payload.getUserId()))
+                {
+                        char c = Character.toUpperCase(payload.getUserId().charAt(0));
+                        if (c == 'S')
+                                extn.setSIXRequestorType("S");
+                        else if (c == 'P')
+                                extn.setSIXRequestorType("P");
+                        else
+                                extn.setSIXRequestorType("E");
+                }
+                return extn;
         }
 
 }
