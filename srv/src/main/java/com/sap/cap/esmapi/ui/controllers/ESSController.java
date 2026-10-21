@@ -160,7 +160,7 @@ public class ESSController
                                                             : GC_Constants.gc_FooterFragmentDefault);
 
                                     // Survey processing enabled
-                                    if (catgCusItem.getEnableSvy())
+                                    if (Boolean.TRUE.equals(catgCusItem.getEnableSvy()))
                                     {
                                         model.addAttribute("svyEnabled", true);
                                         log.info("Survey Processing Enabled for LoB: " + lob);
@@ -827,7 +827,7 @@ public class ESSController
                 if (cusItem != null)
                 {
                     caseDetails = userSessionSrv.getCaseDetails4Confirmation(caseID);
-                    if (cusItem.getEnableSvy())
+                    if (Boolean.TRUE.equals(cusItem.getEnableSvy()))
                     {
                         log.info("Survey Processing Enabled for LoB : " + cusItem.getCaseTypeEnum().toString());
                         svyUrl = userSessionSrv.getSurveyUrl4CaseId(caseID);
