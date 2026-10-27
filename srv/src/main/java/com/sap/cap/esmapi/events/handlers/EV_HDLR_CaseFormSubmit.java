@@ -23,6 +23,7 @@ import com.sap.cap.esmapi.events.event.EV_CaseFormSubmit;
 import com.sap.cap.esmapi.events.event.EV_LogMessage;
 import com.sap.cap.esmapi.exceptions.EX_ESMAPI;
 import com.sap.cap.esmapi.utilities.constants.GC_Constants;
+import com.sap.cap.esmapi.utilities.enums.EnumCaseTypes;
 import com.sap.cap.esmapi.utilities.enums.EnumMessageType;
 import com.sap.cap.esmapi.utilities.enums.EnumStatus;
 import com.sap.cap.esmapi.utilities.pojos.TY_Account_CaseCreate;
@@ -1039,24 +1040,47 @@ public class EV_HDLR_CaseFormSubmit
 
         private TY_Extensions_CaseCreate buildExtensions(TY_CaseFormAsync payload)
         {
-                TY_Extensions_CaseCreate extn = new TY_Extensions_CaseCreate();
                 String lob = payload.getCaseForm().getLob();
-                if (StringUtils.hasText(lob) && lob.equalsIgnoreCase("Learning"))
+                if (!StringUtils.hasText(lob))
                 {
-                        extn.setLSO_Country(payload.getCaseForm().getCountry());
-                        extn.setLSO_Language(payload.getCaseForm().getLanguage());
+                        return new TY_Extensions_CaseCreate();
                 }
-                else if (StringUtils.hasText(lob) && lob.equalsIgnoreCase("six")
-                                && StringUtils.hasText(payload.getUserId()))
+
+                EnumCaseTypes lobEnum;
+                try
                 {
-                        char c = Character.toUpperCase(payload.getUserId().charAt(0));
-                        if (c == 'S')
-                                extn.setSIXRequestorType("S");
-                        else if (c == 'P')
-                                extn.setSIXRequestorType("P");
-                        else
-                                extn.setSIXRequestorType("E");
+                        lobEnum = EnumCaseTypes.valueOf(lob);
                 }
+                catch (IllegalArgumentException e)
+                {
+                        return new TY_Extensions_CaseCreate();
+                }
+
+                switch (lobEnum)
+                {
+                        case six:
+                                return buildExtensions4SIX(payload);
+                        default:
+                                return new TY_Extensions_CaseCreate();
+                }
+        }
+
+        private TY_Extensions_CaseCreate buildExtensions4SIX(TY_CaseFormAsync payload)
+        {
+                TY_Extensions_CaseCreate extn = new TY_Extensions_CaseCreate();
+                if (!StringUtils.hasText(payload.getUserId()))
+                {
+                        return extn;
+                }
+
+                char c = Character.toUpperCase(payload.getUserId().charAt(0));
+                if (c == 'S')
+                        extn.setSIXRequestorType("S");
+                else if (c == 'P')
+                        extn.setSIXRequestorType("P");
+                else
+                        extn.setSIXRequestorType("E");
+
                 return extn;
         }
 
