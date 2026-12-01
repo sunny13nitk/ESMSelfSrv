@@ -88,3 +88,4 @@ resources:
     type: org.cloudfoundry.managed-service
   - name: dynatrace-service
     type: org.cloudfoundry.existing-service
+    optional: true
