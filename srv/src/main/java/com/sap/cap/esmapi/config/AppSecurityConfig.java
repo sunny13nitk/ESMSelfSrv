@@ -76,6 +76,7 @@ public class AppSecurityConfig
         new ClearSiteDataHeaderWriter(Directive.ALL));
 
             http
+                .securityMatcher("/login/**", "/static/**", "/err/**", "/web-component.js/**", "/ess/**", "/post/**", "/*")
                 .logout((logout) -> logout.logoutSuccessUrl("/logout/").permitAll())
                 .logout((logout) -> logout.addLogoutHandler(clearSiteData))
                 .sessionManagement(session -> session
