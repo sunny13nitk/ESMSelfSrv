@@ -1,6 +1,5 @@
 package com.sap.cap.esmapi.config;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,7 +16,6 @@ public class DestinationsSuffixes
 {
 
     @Bean
-    @Autowired // For PropertySourcesPlaceholderConfigurer
     public TY_DestinationsSuffix Destinations(@Value("${casesurlPathString}") final String casesUrlPathString,
             @Value("${cpurlPathString}") final String cpUrlPathString,
             @Value("${accountsurlPathString}") final String acUrlPathString,
