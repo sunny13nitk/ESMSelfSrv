@@ -1,6 +1,5 @@
 package com.sap.cap.esmapi.config;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -36,7 +35,6 @@ public class PropertyConfig
 	}
 
 	@Bean
-	@Autowired // For PropertySourcesPlaceholderConfigurer
 	public TY_RLConfig RatelimitConfigLoad(@Value("${numFormSubms}") final int numFormSubms,
 			@Value("${intvSecs}") final long intvSecs, @Value("${allowedAttachments}") final String allowedAttachments,
 			@Value("${allowedSizeAttachmentMB}") final long allowedSizeAttachmentMB,

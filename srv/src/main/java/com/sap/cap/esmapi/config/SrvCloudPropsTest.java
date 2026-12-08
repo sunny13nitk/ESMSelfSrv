@@ -1,6 +1,5 @@
 package com.sap.cap.esmapi.config;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,7 +17,6 @@ import com.sap.cap.esmapi.utilities.pojos.TY_SrvCloudUrls;
 public class SrvCloudPropsTest
 {
     @Bean
-    @Autowired // For PropertySourcesPlaceholderConfigurer
     public TY_SrvCloudUrls SrvCloudUrls(@Value("${username}") final String userName,
             @Value("${password}") final String password, @Value("${usernameext}") final String userNameExt,
             @Value("${passwordext}") final String passwordExt, @Value("${casesurl}") final String casesUrl,
