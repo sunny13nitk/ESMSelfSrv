@@ -1,7 +1,8 @@
 {
     "name": "deploy",
     "dependencies": {
-        "@sap/hdi-deploy": "^4"
+        "@sap/hana-client": "^2.30.27",
+        "@sap/hdi-deploy": "5.7.0"
     },
     "engines": {
         "node": "^24.0.0"

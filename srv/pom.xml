@@ -12,9 +12,9 @@
 
     <name>esmportal-j17</name>
 
-	<properties>
-		<node.url>https://int.repositories.cloud.sap/artifactory/proxy-3rd-party-nodejs-dist</node.url>
-	</properties>
+    <properties>
+        <node.url>https://int.repositories.cloud.sap/artifactory/proxy-3rd-party-nodejs-dist</node.url>
+    </properties>
 
     <!-- ACTUAL DEPENDENCIES -->
     <dependencies>
@@ -31,7 +31,6 @@
             <scope>runtime</scope>
         </dependency>
 
-
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>
@@ -39,14 +38,20 @@
 
         <dependency>
             <groupId>org.apache.commons</groupId>
-            <artifactId>commons-collections4</artifactId>
-            <version>4.1</version>
+            <artifactId>commons-math3</artifactId>
+            <version>3.5</version>
+        </dependency>
+
+        <dependency>
+            <groupId>commons-validator</groupId>
+            <artifactId>commons-validator</artifactId>
+            <version>1.9.0</version>
         </dependency>
 
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.30</version>
+            <version>1.18.48</version>
             <scope>provided</scope>
         </dependency>
 
@@ -65,207 +70,165 @@
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
-
+        <!-- HANA DB Dependency -->
         <dependency>
-            <groupId>org.thymeleaf.extras</groupId>
-            <artifactId>thymeleaf-extras-springsecurity5</artifactId>
-            <version>3.1.2.RELEASE</version>
-        </dependency>
-
-        <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-            <scope>runtime</scope>
-        </dependency>
-
-        <!--HANA DB Dependency --> 
-        <dependency> 
-            <groupId>com.sap.cds</groupId> 
-            <artifactId>cds-feature-hana</artifactId> 
+            <groupId>com.sap.cds</groupId>
+            <artifactId>cds-feature-hana</artifactId>
         </dependency>
 
         <!-- Destination Service -->
-		<dependency>
-			<groupId>com.sap.cloud.sdk.cloudplatform</groupId>
-			<artifactId>connectivity-destination-service</artifactId>
-			<version>5.4.0</version>
-		</dependency>
-
-       <!--AOP Enablement -->
         <dependency>
-            <groupId>org.aspectj</groupId>
-            <artifactId>aspectjweaver</artifactId>
+            <groupId>com.sap.cloud.sdk.cloudplatform</groupId>
+            <artifactId>connectivity-destination-service</artifactId>
+            <version>5.33.0</version>
         </dependency>
 
-<!-- https://mvnrepository.com/artifact/commons-validator/commons-validator -->
-		<dependency>
-			<groupId>commons-validator</groupId>
-			<artifactId>commons-validator</artifactId>
-			<version>1.9.0</version>
-		</dependency>
-
-
-        <!-- https://mvnrepository.com/artifact/com.opencsv/opencsv -->
-        <!--OPEN CSV -->
+        <!-- OpenCSV -->
         <dependency>
             <groupId>com.opencsv</groupId>
             <artifactId>opencsv</artifactId>
-            <version>5.3</version>
+            <version>5.12.0</version>
         </dependency>
 
+        <!-- Apache Commons Collections -->
         <dependency>
             <groupId>org.apache.commons</groupId>
-            <artifactId>commons-math3</artifactId>
-            <version>3.5</version>
+            <artifactId>commons-collections4</artifactId>
+            <version>4.6.0</version>
         </dependency>
 
-        <!-- JACSON Repos - JSON Parsing -->
-
-        <!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-core -->
+        <!-- Apache Commons CSV -->
         <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-core</artifactId>
-            <version>2.15.2</version>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-csv</artifactId>
+            <version>1.14.1</version>
         </dependency>
 
-        <!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind -->
+        <!-- Existing HTML sanitization dependency retained from the ESM application -->
         <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-            <version>2.15.2</version>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+            <version>1.23.2</version>
         </dependency>
-
-
-		<dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-annotations</artifactId>
-            <version>2.15.2</version>
-        </dependency>
-
-		<dependency>
-			<groupId>org.jsoup</groupId>
-			<artifactId>jsoup</artifactId>
-			<version>1.23.2</version>
-		</dependency>
-
     </dependencies>
 
-	<profiles>
-		<profile>
-			<id>xmake-node-path</id>
-			<activation>
-				<property>
-					<name>env.XMAKE_IMPORT_APT_0</name>
-				</property>
-			</activation>
-			<properties>
-				<node.url>${env.XMAKE_IMPORT_APT_0}</node.url>
-			</properties>
-		</profile>
-		<!-- A profile that uses global installation of @sap/cds-dk -->
-		<profile>
-			<id>cdsdk-global</id>
-			<activation>
-				<property>
-					<name>env.CDSDK_GLOBAL</name>
-					<value>true</value>
-				</property>
-			</activation>
-			<properties>
-				<cdsdk-global>true</cdsdk-global>
-			</properties>
-		</profile>
+    <profiles>
+        <profile>
+            <id>xmake-node-path</id>
+            <activation>
+                <property>
+                    <name>env.XMAKE_IMPORT_APT_0</name>
+                </property>
+            </activation>
+            <properties>
+                <node.url>${env.XMAKE_IMPORT_APT_0}</node.url>
+            </properties>
+        </profile>
+
+        <!-- A profile that uses global installation of @sap/cds-dk -->
+        <profile>
+            <id>cdsdk-global</id>
+            <activation>
+                <property>
+                    <name>env.CDSDK_GLOBAL</name>
+                    <value>true</value>
+                </property>
+            </activation>
+            <properties>
+                <cdsdk-global>true</cdsdk-global>
+            </properties>
+        </profile>
     </profiles>
 
-   <build>
-		<finalName>${project.artifactId}</finalName>
-		<plugins>
-			<!-- SPRING BOOT PLUGIN -->
-			<plugin>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>
-				<version>${spring.boot.version}</version>
-				<configuration>
-					<skip>false</skip>
-				</configuration>
-				<executions>
-					<execution>
-						<id>repackage</id>
-						<goals>
-							<goal>repackage</goal>
-						</goals>
-						<configuration>
-							<classifier>exec</classifier>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
+    <build>
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <!-- SPRING BOOT PLUGIN -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring.boot.version}</version>
+                <configuration>
+                    <skip>false</skip>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>repackage</id>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                        <configuration>
+                            <classifier>exec</classifier>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
 
-			<!-- STEPS TO BUILD CDS MODEL AND GENERATE POJOs -->
-			<plugin>
-				<groupId>com.sap.cds</groupId>
-				<artifactId>cds-maven-plugin</artifactId>
-				<version>${cds.services.version}</version>
-				<executions>
-					<execution>
-						<id>cds.clean</id>
-						<goals>
-							<goal>clean</goal>
-						</goals>
-					</execution>
-					<!-- INSTALL NODE AND NPM -->
-					<execution>
-						<id>cds.install-node</id>
-						<goals>
-							<goal>install-node</goal>
-						</goals>
-						<configuration>
-							<downloadUrl>${node.url}</downloadUrl>
-						</configuration>
-					</execution>
+            <!-- STEPS TO BUILD CDS MODEL AND GENERATE POJOs -->
+            <plugin>
+                <groupId>com.sap.cds</groupId>
+                <artifactId>cds-maven-plugin</artifactId>
+                <version>${cds.services.version}</version>
+                <executions>
+                    <execution>
+                        <id>cds.clean</id>
+                        <goals>
+                            <goal>clean</goal>
+                        </goals>
+                    </execution>
 
-					<execution>
-						<id>cds.install-cdsdk</id>
-						<goals>
-							<goal>install-cdsdk</goal>
-						</goals>
-						<configuration>
-							<skip>${cdsdk-global}</skip>
-						</configuration>
-					</execution>
+                    <!-- INSTALL NODE AND NPM -->
+                    <execution>
+                        <id>cds.install-node</id>
+                        <goals>
+                            <goal>install-node</goal>
+                        </goals>
+                        <configuration>
+                            <downloadUrl>${node.url}</downloadUrl>
+                        </configuration>
+                    </execution>
 
-					<execution>
-						<id>cds.resolve</id>
-						<goals>
-							<goal>resolve</goal>
-						</goals>
-					</execution>
+                    <execution>
+                        <id>cds.npm</id>
+                        <goals>
+                            <goal>npm</goal>
+                        </goals>
+                        <configuration>
+                            <arguments>install</arguments>
+                        </configuration>
+                    </execution>
 
-					<execution>
-						<id>cds.build</id>
-						<goals>
-							<goal>cds</goal>
-						</goals>
-						<configuration>
-							<commands>
-								<command>build --for java</command>
-								<command>deploy --to h2 --dry &gt; "${project.basedir}/src/main/resources/schema-h2.sql"</command>
-							</commands>
-						</configuration>
-					</execution>
+                    <execution>
+                        <id>cds.resolve</id>
+                        <goals>
+                            <goal>resolve</goal>
+                        </goals>
+                    </execution>
 
-					<execution>
-						<id>cds.generate</id>
-						<goals>
-							<goal>generate</goal>
-						</goals>
-						<configuration>
-							<basePackage>cds.gen</basePackage>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-		</plugins>
-	</build>
+                    <execution>
+                        <id>cds.build</id>
+                        <goals>
+                            <goal>cds</goal>
+                        </goals>
+                        <configuration>
+                            <commands>
+                                <command>build --for java</command>
+                                <command>deploy --to h2 --dry &gt; "${project.basedir}/src/main/resources/schema-h2.sql"</command>
+                            </commands>
+                        </configuration>
+                    </execution>
 
+                    <execution>
+                        <id>cds.generate</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <basePackage>cds.gen</basePackage>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>

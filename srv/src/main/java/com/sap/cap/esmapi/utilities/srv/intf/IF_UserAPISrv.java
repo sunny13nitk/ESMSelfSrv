@@ -7,7 +7,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import com.sap.cap.esmapi.exceptions.EX_ESMAPI;
 import com.sap.cap.esmapi.utilities.pojos.TY_UserESS;
 import com.sap.cap.esmapi.utilities.pojos.Ty_UserAccountEmployee;
-import com.sap.cloud.security.xsuaa.token.Token;
+import com.sap.cloud.security.token.Token;
 
 public interface IF_UserAPISrv
 {

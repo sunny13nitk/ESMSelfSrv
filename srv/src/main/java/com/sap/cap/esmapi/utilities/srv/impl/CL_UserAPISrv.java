@@ -21,7 +21,8 @@ import com.sap.cap.esmapi.utilities.pojos.Ty_UserAccountEmployee;
 import com.sap.cap.esmapi.utilities.srv.intf.IF_UserAPISrv;
 import com.sap.cap.esmapi.utilities.srv.intf.IF_UserSessionSrv;
 import com.sap.cap.esmapi.utilities.srvCloudApi.srv.intf.IF_SrvCloudAPI;
-import com.sap.cloud.security.xsuaa.token.Token;
+import com.sap.cloud.security.token.Token;
+import com.sap.cloud.security.token.TokenClaims;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -58,9 +59,10 @@ public class CL_UserAPISrv implements IF_UserAPISrv
             {
                 // Fetch and Return
                 this.userData = new Ty_UserAccountEmployee();
-                userData.setUserId(token.getLogonName());
-                userData.setUserName(token.getGivenName() + " " + token.getFamilyName());
-                userData.setUserEmail(token.getEmail());
+                userData.setUserId(token.getClaimAsString(TokenClaims.USER_NAME));
+                userData.setUserName(token.getClaimAsString(TokenClaims.GIVEN_NAME) + " "
+                        + token.getClaimAsString(TokenClaims.FAMILY_NAME));
+                userData.setUserEmail(token.getClaimAsString(TokenClaims.EMAIL));
                 userData.setAccountId(srvCloudApiSrv.getAccountIdByUserEmail(userData.getUserEmail(),
                         userSessionSrv.getDestinationDetails4mUserSession()));
                 log.info(userData.toString());

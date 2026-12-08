@@ -13,7 +13,7 @@ modules:
         - route: "esm_ssrv-dev.cfapps.eu10-004.hana.ondemand.com"
     properties:
       JBP_CONFIG_COMPONENTS: "jres: ['com.sap.xs.java.buildpack.jre.SAPMachineJRE']"
-      JBP_CONFIG_SAP_MACHINE_JRE: "{ version: 17.+ }"
+      JBP_CONFIG_SAP_MACHINE_JRE: "{ version: 25.+ }"
     build-parameters:
       builder: custom
       commands:

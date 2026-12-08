@@ -4,6 +4,7 @@ DROP TABLE IF EXISTS db_esmlogs_statustrans;
 DROP TABLE IF EXISTS db_esmlogs_catgtemplates;
 DROP TABLE IF EXISTS db_esmlogs_lobcatgsranks;
 DROP TABLE IF EXISTS db_esmlogs_baseconfig;
+DROP TABLE IF EXISTS cds_outbox_Messages;
 DROP TABLE IF EXISTS db_esmlogs_esmapplogs;
 
 CREATE TABLE db_esmlogs_esmapplogs (
@@ -16,7 +17,22 @@ CREATE TABLE db_esmlogs_esmapplogs (
   objectid NVARCHAR(50),
   message NVARCHAR(1000),
   PRIMARY KEY(ID)
-); 
+);
+
+CREATE TABLE cds_outbox_Messages (
+  ID NVARCHAR(36) NOT NULL,
+  timestamp TIMESTAMP(7),
+  target NVARCHAR(255),
+  msg NCLOB,
+  attempts INTEGER DEFAULT 0,
+  "PARTITION" INTEGER DEFAULT 0,
+  lastError NCLOB,
+  lastAttemptTimestamp TIMESTAMP(7),
+  status NVARCHAR(23),
+  task NVARCHAR(255),
+  appid NVARCHAR(255),
+  PRIMARY KEY(ID)
+);
 
 CREATE TABLE db_esmlogs_baseconfig (
   caseTypeEnum NVARCHAR(50) NOT NULL,
@@ -36,7 +52,7 @@ CREATE TABLE db_esmlogs_baseconfig (
   svysrv NVARCHAR(50),
   logouturl NVARCHAR(255),
   PRIMARY KEY(caseTypeEnum)
-); 
+);
 
 CREATE TABLE db_esmlogs_lobcatgsranks (
   ID NVARCHAR(36) NOT NULL,
@@ -44,14 +60,14 @@ CREATE TABLE db_esmlogs_lobcatgsranks (
   catg NVARCHAR(200),
   rank SMALLINT,
   PRIMARY KEY(ID)
-); 
+);
 
 CREATE TABLE db_esmlogs_catgtemplates (
   ID NVARCHAR(36) NOT NULL,
   catgU NVARCHAR(255),
   questionnaire NCLOB,
   PRIMARY KEY(ID)
-); 
+);
 
 CREATE TABLE db_esmlogs_statustrans (
   ID NVARCHAR(36) NOT NULL,
@@ -61,7 +77,7 @@ CREATE TABLE db_esmlogs_statustrans (
   caseEditAllowed BOOLEAN,
   confirmAllowed BOOLEAN,
   PRIMARY KEY(ID)
-); 
+);
 
 CREATE VIEW LogsReadService_Logs AS SELECT
   esmapplogs_0.ID,
@@ -72,5 +88,5 @@ CREATE VIEW LogsReadService_Logs AS SELECT
   esmapplogs_0.msgtype,
   esmapplogs_0.objectid,
   esmapplogs_0.message
-FROM db_esmlogs_esmapplogs AS esmapplogs_0; 
+FROM db_esmlogs_esmapplogs AS esmapplogs_0;
 
